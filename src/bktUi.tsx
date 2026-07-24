@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Skeleton, Spinner } from '@heroui/react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
@@ -38,11 +38,9 @@ export function BktExpandable({
   className = '',
 }: {
   isOpen: boolean
-  children: ReactNode | (() => ReactNode)
+  children: ReactNode
   className?: string
 }) {
-  const content = typeof children === 'function' ? (children as any)() : children
-
   return (
     <AnimatePresence initial={false}>
       {isOpen && (
@@ -53,7 +51,7 @@ export function BktExpandable({
           transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
           className={`overflow-hidden ${className}`}
         >
-          {content}
+          {children}
         </motion.div>
       )}
     </AnimatePresence>
@@ -65,7 +63,7 @@ export function BktAutoHeightWrapper({
   className = '',
   duration = 240,
 }: {
-  children: ReactNode | (() => ReactNode)
+  children: ReactNode
   className?: string
   duration?: number
 }) {
@@ -85,8 +83,6 @@ export function BktAutoHeightWrapper({
     return () => observer.disconnect()
   }, [])
 
-  const content = typeof children === 'function' ? (children as any)() : children
-
   return (
     <div
       ref={containerRef}
@@ -96,7 +92,7 @@ export function BktAutoHeightWrapper({
       }}
       className={`overflow-hidden ${className}`}
     >
-      <div ref={contentRef}>{content}</div>
+      <div ref={contentRef}>{children}</div>
     </div>
   )
 }
@@ -120,25 +116,14 @@ export function BktDrawer({
 }) {
   const [closing, setClosing] = useState(false)
 
-  const handleClose = useCallback(() => {
+  const handleClose = () => {
     if (closing) return
     setClosing(true)
     setTimeout(() => {
       onClose()
       setClosing(false)
     }, 220)
-  }, [closing, onClose])
-
-  useEffect(() => {
-    if (!isOpen) return
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        handleClose()
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, handleClose])
+  }
 
   const sizeClasses: Record<string, string> = {
     sm: 'max-w-md',

@@ -157,7 +157,7 @@ export function BktDrawer({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.24 }}
-          className="fixed inset-0 z-50 overflow-hidden"
+          className="fixed inset-0 z-50 overflow-hidden flex justify-end items-stretch"
         >
           {/* Full-screen delicate backdrop overlay with 2px blur & click-outside close */}
           <motion.div
@@ -178,8 +178,8 @@ export function BktDrawer({
             animate={{ x: closing ? '100%' : '0%' }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
-            className={`fixed inset-y-0 right-0 !right-0 !left-auto !m-0 z-50 w-full ${sizeClasses[size] || sizeClasses.xl} h-full bg-white shadow-2xl border-l border-slate-200/80 flex flex-col overflow-hidden outline-none ${className}`}
-            style={{ right: 0, left: 'auto', margin: 0 }}
+            className={`relative z-50 h-full w-full ${sizeClasses[size] || sizeClasses.xl} bg-white shadow-2xl border-l border-slate-200/80 flex flex-col overflow-hidden outline-none ${className}`}
+            style={{ position: 'relative', height: '100%', marginLeft: 'auto', marginRight: 0 }}
           >
             {showClose && (
               <button

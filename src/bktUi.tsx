@@ -142,7 +142,18 @@ export function BktDrawer({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.24 }}
-          className="fixed inset-0 z-50 overflow-hidden flex justify-end items-stretch"
+          style={{
+            position: 'fixed',
+            top: 0,
+            bottom: 0,
+            left: 0,
+            right: 0,
+            zIndex: 99999,
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'stretch',
+            overflow: 'hidden',
+          }}
         >
           {/* Full-screen delicate backdrop overlay with 2px blur & click-outside close */}
           <motion.div
@@ -152,7 +163,20 @@ export function BktDrawer({
             transition={{ duration: 0.22 }}
             onClick={handleClose}
             aria-label="Close drawer backdrop"
-            className="fixed inset-0 w-screen h-screen bg-slate-900/15 backdrop-blur-[2px] cursor-pointer"
+            style={{
+              position: 'fixed',
+              top: 0,
+              bottom: 0,
+              left: 0,
+              right: 0,
+              width: '100vw',
+              height: '100vh',
+              backgroundColor: 'rgba(15, 23, 42, 0.2)',
+              backdropFilter: 'blur(2px)',
+              WebkitBackdropFilter: 'blur(2px)',
+              cursor: 'pointer',
+              zIndex: 1,
+            }}
           />
 
           {/* Smooth slide-in (100% -> 0%) & slide-out (0% -> 100%) drawer dialog */}
@@ -163,8 +187,21 @@ export function BktDrawer({
             animate={{ x: closing ? '100%' : '0%' }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
-            className={`relative z-50 h-full w-full ${sizeClasses[size] || sizeClasses.xl} bg-white shadow-2xl border-l border-slate-200/80 flex flex-col overflow-hidden outline-none ${className}`}
-            style={{ position: 'relative', height: '100%', marginLeft: 'auto', marginRight: 0 }}
+            className={`w-full ${sizeClasses[size] || sizeClasses.xl} bg-white shadow-2xl border-l border-slate-200/80 flex flex-col overflow-hidden outline-none ${className}`}
+            style={{
+              position: 'fixed',
+              top: 0,
+              bottom: 0,
+              right: 0,
+              left: 'auto',
+              height: '100%',
+              zIndex: 2,
+              backgroundColor: '#ffffff',
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden',
+              outline: 'none',
+            }}
           >
             {showClose && (
               <button

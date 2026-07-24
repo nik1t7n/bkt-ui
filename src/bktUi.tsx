@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Skeleton, Spinner } from '@heroui/react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
@@ -116,14 +116,25 @@ export function BktDrawer({
 }) {
   const [closing, setClosing] = useState(false)
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     if (closing) return
     setClosing(true)
     setTimeout(() => {
       onClose()
       setClosing(false)
     }, 220)
-  }
+  }, [closing, onClose])
+
+  useEffect(() => {
+    if (!isOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        handleClose()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, handleClose])
 
   const sizeClasses: Record<string, string> = {
     sm: 'max-w-md',
@@ -137,26 +148,32 @@ export function BktDrawer({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.24 }}
+          className="fixed inset-0 z-50 overflow-hidden"
+        >
           {/* Full-screen delicate backdrop overlay with 2px blur & click-outside close */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: closing ? 0 : 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.22 }}
             onClick={handleClose}
             aria-label="Close drawer backdrop"
             className="fixed inset-0 w-screen h-screen bg-slate-900/15 backdrop-blur-[2px] cursor-pointer"
           />
 
-          {/* Smooth slide-in & slide-out drawer dialog */}
+          {/* Smooth slide-in (100% -> 0%) & slide-out (0% -> 100%) drawer dialog */}
           <motion.aside
             role="dialog"
             aria-label={ariaLabel}
             initial={{ x: '100%' }}
-            animate={{ x: closing ? '100%' : 0 }}
+            animate={{ x: closing ? '100%' : '0%' }}
             exit={{ x: '100%' }}
-            transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
+            transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
             className={`fixed inset-y-0 right-0 z-50 w-full ${sizeClasses[size] || sizeClasses.xl} h-full bg-white shadow-2xl border-l border-slate-200/80 flex flex-col overflow-hidden outline-none ${className}`}
           >
             {showClose && (
@@ -173,7 +190,7 @@ export function BktDrawer({
               {children}
             </div>
           </motion.aside>
-        </div>
+        </motion.div>
       )}
     </AnimatePresence>
   )

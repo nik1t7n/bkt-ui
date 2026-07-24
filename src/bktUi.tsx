@@ -38,9 +38,11 @@ export function BktExpandable({
   className = '',
 }: {
   isOpen: boolean
-  children: ReactNode
+  children: ReactNode | (() => ReactNode)
   className?: string
 }) {
+  const content = typeof children === 'function' ? (children as any)() : children
+
   return (
     <AnimatePresence initial={false}>
       {isOpen && (
@@ -51,7 +53,7 @@ export function BktExpandable({
           transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
           className={`overflow-hidden ${className}`}
         >
-          {children}
+          {content}
         </motion.div>
       )}
     </AnimatePresence>
@@ -63,7 +65,7 @@ export function BktAutoHeightWrapper({
   className = '',
   duration = 240,
 }: {
-  children: ReactNode
+  children: ReactNode | (() => ReactNode)
   className?: string
   duration?: number
 }) {
@@ -83,6 +85,8 @@ export function BktAutoHeightWrapper({
     return () => observer.disconnect()
   }, [])
 
+  const content = typeof children === 'function' ? (children as any)() : children
+
   return (
     <div
       ref={containerRef}
@@ -92,7 +96,7 @@ export function BktAutoHeightWrapper({
       }}
       className={`overflow-hidden ${className}`}
     >
-      <div ref={contentRef}>{children}</div>
+      <div ref={contentRef}>{content}</div>
     </div>
   )
 }

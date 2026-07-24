@@ -111,7 +111,7 @@ export function BktDrawer({
   size = 'xl',
 }: {
   ariaLabel: string
-  children: ReactNode | ((requestClose: () => void) => ReactNode)
+  children: ReactNode
   className?: string
   isOpen: boolean
   onClose: () => void
@@ -149,8 +149,6 @@ export function BktDrawer({
     full: 'max-w-[96vw]',
   }
 
-  const content = typeof children === 'function' ? (children as any)(handleClose) : children
-
   return (
     <AnimatePresence>
       {isOpen && (
@@ -180,7 +178,8 @@ export function BktDrawer({
             animate={{ x: closing ? '100%' : '0%' }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
-            className={`fixed inset-y-0 right-0 z-50 w-full ${sizeClasses[size] || sizeClasses.xl} h-full bg-white shadow-2xl border-l border-slate-200/80 flex flex-col overflow-hidden outline-none ${className}`}
+            className={`fixed inset-y-0 right-0 !right-0 !left-auto !m-0 z-50 w-full ${sizeClasses[size] || sizeClasses.xl} h-full bg-white shadow-2xl border-l border-slate-200/80 flex flex-col overflow-hidden outline-none ${className}`}
+            style={{ right: 0, left: 'auto', margin: 0 }}
           >
             {showClose && (
               <button
@@ -193,7 +192,7 @@ export function BktDrawer({
               </button>
             )}
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 text-left min-h-0">
-              {content}
+              {children}
             </div>
           </motion.aside>
         </motion.div>

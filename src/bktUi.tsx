@@ -107,7 +107,7 @@ export function BktDrawer({
   size = 'xl',
 }: {
   ariaLabel: string
-  children: ReactNode
+  children: ReactNode | ((requestClose: () => void) => ReactNode)
   className?: string
   isOpen: boolean
   onClose: () => void
@@ -144,6 +144,8 @@ export function BktDrawer({
     '2xl': 'max-w-5xl',
     full: 'max-w-[96vw]',
   }
+
+  const content = typeof children === 'function' ? (children as any)(handleClose) : children
 
   return (
     <AnimatePresence>
@@ -187,7 +189,7 @@ export function BktDrawer({
               </button>
             )}
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 text-left min-h-0">
-              {children}
+              {content}
             </div>
           </motion.aside>
         </motion.div>

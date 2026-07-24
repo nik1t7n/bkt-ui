@@ -187,7 +187,7 @@ export function BktDrawer({
             animate={{ x: closing ? '100%' : '0%' }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
-            className={`w-full ${sizeClasses[size] || sizeClasses.xl} bg-white shadow-2xl border-l border-slate-200/80 flex flex-col overflow-hidden outline-none ${className}`}
+            className={`bkt-drawer-dialog w-full ${sizeClasses[size] || sizeClasses.xl} bg-white shadow-2xl border-l border-slate-200/80 flex flex-col overflow-hidden outline-none ${className}`}
             style={{
               position: 'fixed',
               top: 0,

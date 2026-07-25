@@ -1,6 +1,38 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { Alert, Card, Chip, Drawer, Skeleton, Spinner } from '@heroui/react'
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { Alert, Button, Card, Chip, Drawer, Skeleton, Spinner } from '@heroui/react'
+import { PlusIcon, type PlusIconHandle } from '@heroicons-animated/react/plus'
 import { AnimatePresence, motion } from 'framer-motion'
+
+type BktAddButtonProps = Omit<ComponentProps<typeof Button>, 'children'> & { children: ReactNode }
+
+export function BktAddButton({ children, onBlur, onFocus, onMouseEnter, onMouseLeave, ...props }: BktAddButtonProps) {
+  const iconRef = useRef<PlusIconHandle>(null)
+
+  return (
+    <Button
+      {...props}
+      onBlur={(event) => {
+        iconRef.current?.stopAnimation()
+        onBlur?.(event)
+      }}
+      onFocus={(event) => {
+        iconRef.current?.startAnimation()
+        onFocus?.(event)
+      }}
+      onMouseEnter={(event) => {
+        iconRef.current?.startAnimation()
+        onMouseEnter?.(event)
+      }}
+      onMouseLeave={(event) => {
+        iconRef.current?.stopAnimation()
+        onMouseLeave?.(event)
+      }}
+    >
+      <PlusIcon ref={iconRef} aria-hidden="true" className="shrink-0" size={16} />
+      {children}
+    </Button>
+  )
+}
 
 export function BktStatusChip({
   status,

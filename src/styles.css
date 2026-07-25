@@ -141,6 +141,11 @@ body {
   background-size: 56px 56px;
 }
 
+.bkt-interactive-row {
+  min-height: 4rem;
+  padding-block: 0.75rem;
+}
+
 /* Modal action rows stay visually connected to the form above them. */
 .bkt-modal-body form > .border-t:last-child {
   border-top-width: 0;

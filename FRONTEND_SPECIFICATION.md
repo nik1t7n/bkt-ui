@@ -1,105 +1,76 @@
-# FRONTEND SPECIFICATION & UI/UX DESIGN SYSTEM GUIDE
-**Project**: BakerTilly HR Platform (`bkt-hr-platform-heroui-alt`)
+# BKT Frontend Specification
 
-> [!IMPORTANT]
-> **MANDATORY DIRECTIVE FOR ALL AGENTS**:
-> Every future code modification, new feature implementation, or component refactoring MUST strictly adhere to this specification. DO NOT introduce arbitrary ad-hoc raw CSS styles, unstyled native HTML controls, custom non-standard animation libraries, or uncoordinated layout shifts.
+Короткий источник подтвержденных визуальных правил для всех frontend-продуктов Baker Tilly. Новые правила добавляются сюда только после фактического согласования.
 
----
+## Палитра
 
-## 1. Core Technology Stack & Architecture Regulations
+- Фон страниц: теплый светло-серый `#F5F6F3`.
+- Карточки, таблицы, drawer и modal: белый `#FFFFFF`.
+- Основной текст и primary actions: графитовый `#1C1F26`.
+- Hover primary action: `#292D37`.
+- Логотип BT: темный графитовый `#171B22`.
+- Вторичный текст: серый `#747B84`.
+- Secondary actions: белый фон, рамка `#E2E4E7`, текст `#1C1F26`.
+- Синий `#2F6FEB` используется только для навигации, focus state, ссылок и информационных статусов. Это не основной цвет action-кнопок.
 
-1. **Framework & Engine**:
-   - React 19 + TypeScript (`strict: true`).
-   - Vite 8 for production bundle compilation (`npm --prefix frontend run build`).
+Статусные цвета имеют только смысловое применение:
 
-2. **Official Design Palette Specification (Neutral Corporate Graphite & White)**:
-   All interface components MUST strictly conform to the following corporate palette rules:
-   - **Фон страниц**: Warm Light Gray `#F5F6F3` (`--color-slate-50`, `--color-bkt-bg`).
-   - **Карточки, таблицы и модальные окна**: Pure White `#FFFFFF` (`--color-bkt-card`).
-   - **Основной текст и главные кнопки**: Almost-Black Graphite `#1C1F26` (`hover: #292d37`, `--color-slate-900`, `--color-bkt-text`, `--color-bkt-primary`).
-   - **Логотип BT**: Dark Graphite `#171B22`.
-   - **Вторичный текст**: Calm Gray `#747B84` (`--color-slate-500`, `--color-bkt-muted`).
-   - **Вторичные кнопки**: White `#FFFFFF` with gray border `#e2e4e7` and dark text `#1C1F26`.
-   - **Дополнительный акцент Blue `#2F6FEB`**: Used **ONLY** for active menu items (`bg-blue-50 text-blue-900 border-blue-600`), field focus (`border-[#2F6FEB]`), links, and info badges. It is **NOT** the main button color!
-   - **Статусные цвета**:
-     - **Зелёный `#147A4B`**: Успешно, проверено, принято (`bg-emerald-50 text-emerald-800 border-emerald-200`).
-     - **Янтарный `#92610F`**: Требует внимания или решения (`bg-amber-50 text-amber-800 border-amber-200`).
-     - **Красный `#B23A30`**: Ошибка, риск, отказ или опасное действие (`bg-rose-50 text-rose-800 border-rose-200`).
-     - **Светло-серый `#747B84` / `#eaecee`**: Нейтральный или неактивный статус.
+- зеленый `#147A4B`: успешно, принято, проверено;
+- янтарный `#92610F`: требует внимания или решения;
+- красный `#B23A30`: ошибка, риск, отказ или опасное действие;
+- светло-серый: нейтральный или неактивный статус.
 
-3. **UI & Component System Standards**:
-   - **HeroUI v3 (`@heroui/react`) FIRST**: Always prioritize native components from `@heroui/react` (`Button`, `Spinner`, `Skeleton`, `Modal`, `Drawer`).
-   - **Tailwind CSS v4**: Utility-first CSS classes with standard color tokens configured in `@theme` in `styles.css`.
+## Action-кнопки
 
-4. **Central Component Library (`src/bktUi.tsx`)**:
-   - ALL shared primitives MUST be imported from [bktUi.tsx](file:///Users/nik1t7n/Projects/enterprise/BakerTilly/bkt-hr-platform-heroui-alt/frontend/src/bktUi.tsx):
-     - **`<BktDrawer>`**: Right-side slide-over panel for item inspection.
-     - **`<Modal>`**: Center dialog for single-step short forms.
-     - **`<BktAutoHeightWrapper>`**: Smooth 240ms container height transitions.
-     - **`<BktExpandable>`**: Smooth height/opacity accordions.
-     - **`<BktStatusChip>`**: Standardized status badge chip (Success Green, Warning Amber, Error Red, Neutral Gray, Info Blue).
+- Все action-кнопки используют единый border radius `12px` (`0.75rem`, `rounded-xl`) — как кнопка `New Vacancy`.
+- Правило одинаково для primary, secondary, outline, danger и icon-only actions.
+- Radius задается общим токеном `--bkt-action-radius`, а не локальными `rounded-*` на страницах.
+- Pill/full radius используется только для статусов, счетчиков и segmented controls.
+- Primary action — графитовый. Secondary action — белый с серой рамкой. Синий primary запрещен.
 
----
+## Компоненты
 
-## 2. Layout & Display Pattern Guidelines
+- Сначала используется нативный компонент HeroUI v3.
+- Повторяемое BKT-поведение оформляется в `bkt-ui`, а не локальным CSS конкретной страницы.
+- Inspection больших записей открывается в правом drawer.
+- Короткое создание или подтверждение открывается в modal.
+- Статусы отображаются через общий status chip.
+- Самописный primitive допустим только если HeroUI и существующий `bkt-ui` не решают задачу.
+- Последняя action-строка modal не отделяется от формы декоративным divider; между полями и кнопками используется только отступ.
 
-### Rule 2.1 — Inspection Views Use Drawers (`<BktDrawer>`)
-- **Inspection Views** (Employee Profile, Vacancy Pipeline, Candidate Evaluation, Project Details) MUST use `<BktDrawer>`.
-- **Reason**: The left-hand list/table remains 100% visible, readable, and interactive.
+## Поверхности и реестры
 
-### Rule 2.2 — Short Single-Step Dialogs Use Modals (`<Modal>`)
-- **Single-step actions** (*Create Employee*, *Create Vacancy*, *Add Requirement*, *Confirm Rejection*) MUST use `<Modal>`.
+- Карточка используется только для самостоятельного объекта.
+- Таблица или реестр не помещается в дополнительную декоративную карточку без функциональной причины.
+- Фильтры и таблица образуют один плоский рабочий блок.
+- Строка реестра кликабельна целиком, если открывает детали записи.
+- Страница не должна полностью перезагружаться при поиске, фильтрации или пагинации реестра.
 
-### Rule 2.3 — Zero Cumulative Layout Shift (CLS)
-- **Active Navigation States**: Sidebar links and workspace tabs MUST NOT add dynamic border width on click (e.g. adding `border-l-3` only on active).
-- **Correct Pattern**: Apply `border-l-3` constantly to all states, toggling `border-transparent` vs `border-blue-600`.
-- **Text Wrapping**: Navigation links and titles MUST specify `whitespace-nowrap truncate` to prevent multi-line text wrapping on active states.
+## Оболочка и навигация
 
----
+- Отдельный desktop-header не используется. В закрепленном нижнем блоке sidebar остаются только имя, роль и выровненная по центру справа icon-only кнопка выхода.
+- Верх sidebar содержит компактный квадратный логотип `BT` и название `HR Platform`.
+- Боковая навигация использует семантические `aside`, `nav` и ссылки; selection-компоненты не подменяют переходы между страницами.
+- Список навигации прокручивается внутри sidebar, а account-блок остается закрепленным снизу.
+- Активный пункт может использовать синий навигационный акцент; остальные action-кнопки остаются графитовыми.
+- На desktop sidebar можно закрепить, скрыть и изменить его ширину в пределах `224–360px`; выбор сохраняется локально.
+- Скрытый sidebar появляется поверх контента при наведении на левый край. Только закрепленный sidebar занимает место в layout.
+- На мобильном sidebar блокирует скролл страницы, закрывается по фону и клавише `Escape`.
 
-## 3. Motion & Animation Standards
+## Вкладки
 
-1. **Expandable Panels (`<BktExpandable>`)**:
-   - Duration: `220ms`
-   - Easing: `cubic-bezier(0.32, 0.72, 0, 1)`
+- Горизонтальные вкладки распределяются по доступной ширине равномерно.
+- Крайние вкладки имеют одинаковые внешние отступы.
+- Названия не переносятся на вторую строку; при нехватке ширины используется нативный горизонтальный скролл HeroUI.
+- Геометрия задается глобально в `bkt-ui`, а не локальными классами страницы.
 
-2. **Container Auto-Height (`<BktAutoHeightWrapper>`)**:
-   - Duration: `240ms`
-   - Easing: `cubic-bezier(0.32, 0.72, 0, 1)`
-   - Measured automatically via `ResizeObserver`.
+## Движение
 
-3. **Slide-over Drawer Animation (`<BktDrawer>`)**:
-   - Slide In: `initial={{ x: '100%' }} animate={{ x: 0 }}` (240ms).
-   - Slide Out: `exit={{ x: '100%' }}` (220ms via internal `handleClose` controller before state unmount).
-   - Backdrop: Delicate `bg-slate-900/15 backdrop-blur-[2px]` covering 100% viewport (`100vw × 100vh`) with tap-outside-to-close handler.
+- Анимация объясняет изменение состояния, а не украшает экран.
+- Drawer плавно появляется и закрывается справа.
+- Expand/collapse не должен дергать окружающий layout.
+- Учитывается `prefers-reduced-motion`.
 
-4. **Tab Content Switching**:
-   - Single-frame element swap with `opacity: 0 -> 1` over `150ms`.
-   - DO NOT use `AnimatePresence mode="wait"` on tab containers of differing heights to prevent 0-height collapse jitter.
+## Правило изменений
 
----
-
-## 4. Mobile Responsiveness Standards
-
-1. **Touch Tap Targets**:
-   - Interactive buttons, close triggers, and tab items MUST have a minimum hit area of `36px - 44px`.
-2. **Mobile Bottom-Sheets**:
-   - Modals on screens `<640px` MUST adapt into bottom-sheets (`rounded-t-2xl`, `max-h-[92vh]`).
-3. **Sticky Sidebar**:
-   - Navigation sidebar MUST be pinned to `fixed md:sticky top-14 h-[calc(100vh-3.5rem)] self-start overflow-y-auto`.
-4. **File Inputs**:
-   - File input elements (`<input type="file">`) MUST be visually hidden (`sr-only`) and wrapped inside custom-styled `<label>` action buttons with icons (`UploadCloud`).
-
----
-
-## 5. Verification Checklist for Future Agents
-
-Before committing any frontend code, every agent MUST run:
-```bash
-npm --prefix frontend run build
-```
-Requirements for pass:
-- **0 TypeScript errors**
-- **0 unused imports or declared variables**
-- **0 unstyled raw HTML elements**
+Не добавлять уникальный CSS-класс или локальный визуальный паттерн для одного элемента без обязательной причины. Сначала переиспользовать HeroUI, затем существующий `bkt-ui`; только после этого расширять общую библиотеку.

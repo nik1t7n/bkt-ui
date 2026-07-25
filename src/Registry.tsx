@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react'
-import { Button, Skeleton } from '@heroui/react'
-import { ChevronLeft, ChevronRight, Inbox } from 'lucide-react'
+import { Card, Pagination, Skeleton } from '@heroui/react'
+import { Inbox, type LucideIcon } from 'lucide-react'
 
 type PaginationProps = {
   label: string
@@ -23,49 +23,38 @@ export function RegistryPagination({ label, page, pages, pageSize, total, onPage
   const last = Math.min(page * pageSize, total)
 
   return (
-    <nav aria-label={`${label} pages`} className="flex flex-wrap items-center justify-between gap-4 py-3 px-4 bg-slate-50/50 border-t border-slate-200 text-xs font-medium text-slate-600 rounded-b-lg">
-      <div className="flex items-center gap-2">
-        <span>{first}–{last} of {total}</span>
-        <span className="text-slate-300">•</span>
-        <span>Page {page} of {Math.max(pages, 1)}</span>
-      </div>
-      <div className="flex items-center gap-1.5">
-        <Button
-          variant="outline"
-          size="sm"
-          isDisabled={page <= 1}
-          onPress={() => onPageChange(page - 1)}
-          aria-label={`Previous ${label.toLowerCase()} page`}
-          className="h-8 min-w-8 px-2.5 text-slate-700 bg-white hover:bg-slate-100 disabled:opacity-40 rounded-md border-slate-200"
-        >
-          <ChevronLeft size={16} />
-          <span className="hidden sm:inline">Prev</span>
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          isDisabled={page >= pages}
-          onPress={() => onPageChange(page + 1)}
-          aria-label={`Next ${label.toLowerCase()} page`}
-          className="h-8 min-w-8 px-2.5 text-slate-700 bg-white hover:bg-slate-100 disabled:opacity-40 rounded-md border-slate-200"
-        >
-          <span className="hidden sm:inline">Next</span>
-          <ChevronRight size={16} />
-        </Button>
-      </div>
-    </nav>
+    <Pagination aria-label={`${label} pages`} size="sm" className="rounded-b-lg border-t border-slate-200 bg-slate-50/50 px-4 py-3">
+      <Pagination.Summary>{first}–{last} of {total}</Pagination.Summary>
+      <Pagination.Content>
+        <Pagination.Item>
+          <Pagination.Previous isDisabled={page <= 1} onPress={() => onPageChange(page - 1)}>
+            <Pagination.PreviousIcon /> Previous
+          </Pagination.Previous>
+        </Pagination.Item>
+        <Pagination.Item>
+          <Pagination.Link isActive>{page}</Pagination.Link>
+        </Pagination.Item>
+        <Pagination.Item>
+          <Pagination.Next isDisabled={page >= pages} onPress={() => onPageChange(page + 1)}>
+            Next <Pagination.NextIcon />
+          </Pagination.Next>
+        </Pagination.Item>
+      </Pagination.Content>
+    </Pagination>
   )
 }
 
-export function RegistryEmpty({ title, children, icon: Icon = Inbox }: { title: string; children: string; icon?: any }) {
+export function RegistryEmpty({ title, children, icon: Icon = Inbox }: { title: string; children: string; icon?: LucideIcon }) {
   return (
-    <div className="flex flex-col items-center justify-center p-12 text-center bg-white rounded-xl border border-dashed border-slate-200">
-      <div className="p-3 bg-emerald-50 text-emerald-700 rounded-full mb-3">
-        <Icon size={24} />
+    <Card className="items-center border-dashed py-12 text-center">
+      <div className="rounded-full bg-emerald-50 p-3 text-emerald-700">
+        <Icon aria-hidden="true" size={24} />
       </div>
-      <h3 className="text-base font-semibold text-slate-900 mb-1">{title}</h3>
-      <p className="text-sm text-slate-500 max-w-sm">{children}</p>
-    </div>
+      <Card.Header className="items-center gap-1">
+        <Card.Title>{title}</Card.Title>
+        <Card.Description className="max-w-sm">{children}</Card.Description>
+      </Card.Header>
+    </Card>
   )
 }
 

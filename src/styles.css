@@ -86,12 +86,26 @@
 :root {
   --background: #F5F6F3;
   --foreground: #1C1F26;
+  --bkt-action-radius: 0.75rem;
 
   /* HeroUI v3 semantic color overrides */
   --accent: #2F6FEB;
   --accent-foreground: #ffffff;
   --primary: #1C1F26;
   --primary-foreground: #ffffff;
+}
+
+/* Shared geometry for every HeroUI action button across BKT products. */
+.button {
+  border-radius: var(--bkt-action-radius);
+}
+
+/* Full-width horizontal tabs share space evenly and never wrap their labels. */
+.tabs__list[data-orientation="horizontal"] .tabs__tab {
+  width: auto;
+  min-width: max-content;
+  flex: 1 1 0%;
+  white-space: nowrap;
 }
 
 html {
@@ -158,11 +172,26 @@ div[data-slot="container"] {
 
 .modal__dialog,
 div[data-slot="dialog"],
-div[role="dialog"] {
+div[role="dialog"]:not(.bkt-drawer-dialog),
+aside[role="dialog"]:not(.bkt-drawer-dialog) {
   margin-left: auto !important;
   margin-right: auto !important;
   margin-top: auto !important;
   margin-bottom: auto !important;
+}
+
+.bkt-drawer-dialog {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+}
+
+/* Modal action rows stay visually connected to the form above them. */
+.bkt-modal-body form > .border-t:last-child {
+  border-top-width: 0;
 }
 
 /* Custom scrollbars */

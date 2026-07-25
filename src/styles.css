@@ -142,8 +142,21 @@ body {
 }
 
 .bkt-interactive-row {
+  cursor: pointer;
   min-height: 4rem;
   padding-block: 0.75rem;
+  transition: background-color 150ms ease;
+}
+
+.bkt-interactive-row:hover,
+.bkt-interactive-row[data-hovered="true"] {
+  background-color: #f1f5f9;
+}
+
+/* Keep the standard blue focus treatment inside fields so layout edges never clip it. */
+.search-field__group:focus-within,
+.search-field__group[data-focus-within="true"] {
+  box-shadow: inset 0 0 0 2px var(--focus);
 }
 
 /* Modal action rows stay visually connected to the form above them. */

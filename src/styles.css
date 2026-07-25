@@ -37,16 +37,6 @@
   --color-slate-100: #eaecee;       /* Muted bg */
   --color-slate-50: #F5F6F3;        /* Page bg */
 
-  /* Primary Button Overrides (Graphite #1C1F26 mapped to emerald-800 / emerald-900) */
-  --color-emerald-950: #101217;
-  --color-emerald-900: #171B22;
-  --color-emerald-800: #1C1F26;     /* Primary button color */
-  --color-emerald-700: #292d37;     /* Primary button hover */
-  --color-emerald-600: #383e4a;
-  --color-emerald-200: #cfd2d6;
-  --color-emerald-100: #eaecee;
-  --color-emerald-50: #edf3fe;
-
   /* Navigation & Accent Blue (#2F6FEB) */
   --color-blue-900: #1c3b82;
   --color-blue-800: #2F6FEB;
@@ -133,70 +123,17 @@ body {
   font-size: 0.9375rem;
 }
 
-/* Primary Button Override for HeroUI and standard primary actions */
-.bg-emerald-800,
-button.bg-emerald-800 {
-  background-color: #1C1F26 !important;
-  color: #FFFFFF !important;
-}
-
-.bg-emerald-800:hover,
-button.bg-emerald-800:hover {
-  background-color: #292d37 !important;
-}
-
-/* Secondary Button Styling: White background, gray border #e2e4e7, dark text #1C1F26 */
-.btn-secondary,
-button.btn-secondary {
-  background-color: #FFFFFF !important;
-  border: 1px solid #e2e4e7 !important;
-  color: #1C1F26 !important;
-}
-
-.btn-secondary:hover,
-button.btn-secondary:hover {
-  background-color: #F5F6F3 !important;
-}
-
-/* Inputs Focus Accent #2F6FEB */
-input:focus, select:focus, textarea:focus {
-  border-color: #2F6FEB !important;
-}
-
-/* HeroUI Modal Container Alignment Fix */
-.modal__container,
-div[data-slot="container"] {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 50 !important;
-  width: 100% !important;
-  max-width: 100vw !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding: 1rem !important;
-}
-
-.modal__dialog,
-div[data-slot="dialog"],
-div[role="dialog"]:not(.bkt-drawer-dialog),
-aside[role="dialog"]:not(.bkt-drawer-dialog) {
-  margin-left: auto !important;
-  margin-right: auto !important;
-  margin-top: auto !important;
-  margin-bottom: auto !important;
-}
-
-.bkt-drawer-dialog {
-  margin-left: auto !important;
-  margin-right: 0 !important;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  right: 0 !important;
-  left: auto !important;
+/* Shared modal geometry. Keep this scoped to the BKT wrapper, never HeroUI slots globally. */
+.bkt-modal-container {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 1rem;
 }
 
 /* Modal action rows stay visually connected to the form above them. */

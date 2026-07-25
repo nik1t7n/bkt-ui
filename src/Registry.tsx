@@ -1,5 +1,4 @@
-import type { KeyboardEvent } from 'react'
-import { Card, Pagination, Skeleton } from '@heroui/react'
+import { EmptyState, Pagination, Skeleton } from '@heroui/react'
 import { Inbox, type LucideIcon } from 'lucide-react'
 
 type PaginationProps = {
@@ -9,12 +8,6 @@ type PaginationProps = {
   pageSize: number
   total: number
   onPageChange: (page: number) => void
-}
-
-export function activateRegistryRow(event: KeyboardEvent<HTMLElement>, action: () => void) {
-  if (event.key !== 'Enter' && event.key !== ' ') return
-  event.preventDefault()
-  action()
 }
 
 export function RegistryPagination({ label, page, pages, pageSize, total, onPageChange }: PaginationProps) {
@@ -46,15 +39,13 @@ export function RegistryPagination({ label, page, pages, pageSize, total, onPage
 
 export function RegistryEmpty({ title, children, icon: Icon = Inbox }: { title: string; children: string; icon?: LucideIcon }) {
   return (
-    <Card className="items-center border-dashed py-12 text-center">
-      <div className="rounded-full bg-emerald-50 p-3 text-emerald-700">
+    <EmptyState className="border border-dashed border-slate-200 bg-white py-12 text-center">
+      <div className="rounded-full bg-slate-100 p-3 text-slate-600">
         <Icon aria-hidden="true" size={24} />
       </div>
-      <Card.Header className="items-center gap-1">
-        <Card.Title>{title}</Card.Title>
-        <Card.Description className="max-w-sm">{children}</Card.Description>
-      </Card.Header>
-    </Card>
+      <strong className="text-sm text-slate-900">{title}</strong>
+      <p className="max-w-sm text-xs text-slate-500">{children}</p>
+    </EmptyState>
   )
 }
 

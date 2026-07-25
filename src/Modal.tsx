@@ -17,22 +17,23 @@ export function Modal({
   showClose?: boolean
   size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'
 }) {
-  const sizeClasses: Record<string, string> = {
-    sm: 'max-w-md',
-    md: 'max-w-xl',
-    lg: 'max-w-3xl',
-    xl: 'max-w-5xl',
-    '2xl': 'max-w-6xl',
-    full: 'max-w-[96vw] h-[92vh]',
+  const widths: Record<string, string> = {
+    sm: '28rem',
+    md: '36rem',
+    lg: '48rem',
+    xl: '64rem',
+    '2xl': '72rem',
+    full: '96vw',
   }
 
   return (
     <HeroModal.Root isOpen onOpenChange={(open) => { if (!open) onClose() }}>
       <HeroModal.Backdrop className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs animate-in fade-in duration-200">
-        <HeroModal.Container className="modal__container fixed inset-0 flex items-end justify-center overflow-y-auto p-0 sm:items-center sm:p-4 md:p-6">
+        <HeroModal.Container className="bkt-modal-container">
           <HeroModal.Dialog
             aria-label={ariaLabel}
-            className={`modal__dialog relative w-full mx-auto my-0 sm:my-auto ${sizeClasses[size] || sizeClasses.lg} max-h-[92vh] sm:max-h-[88vh] flex flex-col bg-white rounded-t-2xl sm:rounded-xl shadow-2xl border border-slate-200/80 overflow-hidden outline-none animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200 ${className}`}
+            className={`relative flex flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-2xl outline-none animate-in zoom-in-95 duration-200 ${className}`}
+            style={{ margin: 'auto', maxHeight: size === 'full' ? '92vh' : '88vh', maxWidth: widths[size] || widths.lg, width: '100%' }}
           >
             {showClose && (
               <HeroModal.CloseTrigger

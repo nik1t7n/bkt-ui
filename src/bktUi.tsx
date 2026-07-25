@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
-import { Alert, Button, Card, Chip, Drawer, Skeleton, Spinner } from '@heroui/react'
+import { Alert, Button, Card, Chip, Disclosure, Drawer, Skeleton, Spinner } from '@heroui/react'
 import { PlusIcon, type PlusIconHandle } from '@heroicons-animated/react/plus'
-import { AnimatePresence, motion } from 'framer-motion'
+import { FileTrigger } from 'react-aria-components'
 
 type BktAddButtonProps = Omit<ComponentProps<typeof Button>, 'children'> & { children: ReactNode }
 
@@ -63,6 +63,44 @@ export function BktStatusChip({
   )
 }
 
+export function BktEyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <Chip className={className} color="accent" size="sm" variant="soft">
+      {children}
+    </Chip>
+  )
+}
+
+type BktFileTriggerProps = {
+  acceptedFileTypes?: ReadonlyArray<string>
+  allowsMultiple?: boolean
+  children: ReactNode
+  isDisabled?: boolean
+  onSelect: (files: FileList | null) => void
+  variant?: ComponentProps<typeof Button>['variant']
+  size?: ComponentProps<typeof Button>['size']
+  className?: string
+}
+
+export function BktFileTrigger({
+  acceptedFileTypes,
+  allowsMultiple = false,
+  children,
+  isDisabled = false,
+  onSelect,
+  variant = 'outline',
+  size = 'sm',
+  className = '',
+}: BktFileTriggerProps) {
+  return (
+    <FileTrigger acceptedFileTypes={acceptedFileTypes} allowsMultiple={allowsMultiple} onSelect={onSelect}>
+      <Button className={className} isDisabled={isDisabled} size={size} variant={variant}>
+        {children}
+      </Button>
+    </FileTrigger>
+  )
+}
+
 export function BktExpandable({
   isOpen,
   children,
@@ -73,19 +111,11 @@ export function BktExpandable({
   className?: string
 }) {
   return (
-    <AnimatePresence initial={false}>
-      {isOpen && (
-        <motion.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: 'auto', opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
-          transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
-          className={`overflow-hidden ${className}`}
-        >
-          {children}
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <Disclosure isExpanded={isOpen} className={className}>
+      <Disclosure.Content>
+        <Disclosure.Body>{children}</Disclosure.Body>
+      </Disclosure.Content>
+    </Disclosure>
   )
 }
 
@@ -328,7 +358,7 @@ export function BktLoadingBlock({ label = 'Loading data...' }: { label?: string 
   return (
     <div className="p-8 bg-white rounded-xl border border-slate-200/80 shadow-xs space-y-4">
       <div className="flex items-center gap-3">
-        <Spinner size="md" className="text-emerald-700 shrink-0" />
+        <Spinner size="md" className="shrink-0 text-slate-700" />
         <span className="text-sm font-medium text-slate-700">{label}</span>
       </div>
       <div className="space-y-2.5">

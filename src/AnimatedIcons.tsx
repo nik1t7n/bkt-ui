@@ -3,7 +3,6 @@ import { motion, useReducedMotion, type Variants } from 'framer-motion'
 // Adapted from lucide-animated's MIT-licensed panel and logout icons.
 
 type AnimatedIconProps = {
-  active?: boolean
   className?: string
   size?: number
 }
@@ -14,7 +13,7 @@ const panelPathVariants: Variants = {
   open: { x: [0, 1.5, 0] },
 }
 
-function PanelIcon({ active = false, direction, className, size = 24 }: AnimatedIconProps & { direction: 'close' | 'open' }) {
+function PanelIcon({ direction, className, size = 24 }: AnimatedIconProps & { direction: 'close' | 'open' }) {
   const reduceMotion = useReducedMotion()
 
   return (
@@ -23,13 +22,13 @@ function PanelIcon({ active = false, direction, className, size = 24 }: Animated
       className={className}
       fill="none"
       height={size}
-      animate={active && !reduceMotion ? direction : 'normal'}
-      initial={false}
+      initial="normal"
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeWidth="2"
       viewBox="0 0 24 24"
+      whileHover={reduceMotion ? undefined : direction}
       width={size}
     >
       <rect height="18" rx="2" width="18" x="3" y="3" />
@@ -51,7 +50,7 @@ export function BktAnimatedPanelOpenIcon(props: AnimatedIconProps) {
   return <PanelIcon {...props} direction="open" />
 }
 
-export function BktAnimatedLogoutIcon({ active = false, className, size = 24 }: AnimatedIconProps) {
+export function BktAnimatedLogoutIcon({ className, size = 24 }: AnimatedIconProps) {
   const reduceMotion = useReducedMotion()
   const pathVariants: Variants = {
     normal: { x: 0 },
@@ -64,13 +63,13 @@ export function BktAnimatedLogoutIcon({ active = false, className, size = 24 }: 
       className={className}
       fill="none"
       height={size}
-      animate={active && !reduceMotion ? 'animate' : 'normal'}
-      initial={false}
+      initial="normal"
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeWidth="2"
       viewBox="0 0 24 24"
+      whileHover={reduceMotion ? undefined : 'animate'}
       width={size}
     >
       <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />

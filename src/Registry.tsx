@@ -43,9 +43,9 @@ export function RegistryEmpty({ title, children, icon: Icon = Inbox }: { title: 
       <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600">
         <Icon aria-hidden="true" size={24} />
       </div>
-      <div className="space-y-1">
+      <div className="w-full max-w-lg space-y-1">
         <strong className="block text-sm text-slate-900">{title}</strong>
-        <p className="max-w-sm text-xs text-slate-500">{children}</p>
+        <p className="text-xs text-slate-500">{children}</p>
       </div>
     </EmptyState>
   )

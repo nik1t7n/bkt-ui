@@ -39,12 +39,14 @@ export function RegistryPagination({ label, page, pages, pageSize, total, onPage
 
 export function RegistryEmpty({ title, children, icon: Icon = Inbox }: { title: string; children: string; icon?: LucideIcon }) {
   return (
-    <EmptyState className="border border-dashed border-slate-200 bg-white py-12 text-center">
-      <div className="rounded-full bg-slate-100 p-3 text-slate-600">
+    <EmptyState className="flex min-h-48 flex-col items-center justify-center gap-3 border border-dashed border-slate-200 bg-white px-6 py-10 text-center">
+      <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600">
         <Icon aria-hidden="true" size={24} />
       </div>
-      <strong className="text-sm text-slate-900">{title}</strong>
-      <p className="max-w-sm text-xs text-slate-500">{children}</p>
+      <div className="space-y-1">
+        <strong className="block text-sm text-slate-900">{title}</strong>
+        <p className="max-w-sm text-xs text-slate-500">{children}</p>
+      </div>
     </EmptyState>
   )
 }

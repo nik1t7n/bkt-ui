@@ -153,6 +153,11 @@ body {
   background-color: #f1f5f9;
 }
 
+.bkt-interactive-row:active,
+.bkt-interactive-row[data-pressed="true"] {
+  transform: none;
+}
+
 /* Keep the standard blue focus treatment inside fields so layout edges never clip it. */
 .search-field__group:focus-within,
 .search-field__group[data-focus-within="true"] {

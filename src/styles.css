@@ -91,6 +91,7 @@
   /* HeroUI v3 semantic color overrides */
   --accent: #2F6FEB;
   --accent-foreground: #ffffff;
+  --focus: #2F6FEB;
   --primary: #1C1F26;
   --primary-foreground: #ffffff;
 }
@@ -98,6 +99,15 @@
 /* Shared geometry for every HeroUI action button across BKT products. */
 .button {
   border-radius: var(--bkt-action-radius);
+}
+
+/* HeroUI maps its primary button to accent by default. BKT keeps accent blue
+   for focus/navigation while primary actions use the graphite action token. */
+.button--primary {
+  --button-bg: var(--color-bkt-primary);
+  --button-bg-hover: var(--color-bkt-primary-hover);
+  --button-bg-pressed: var(--color-bkt-primary-hover);
+  --button-fg: #FFFFFF;
 }
 
 /* Full-width horizontal tabs share space evenly and never wrap their labels. */

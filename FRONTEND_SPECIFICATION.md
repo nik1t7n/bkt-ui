@@ -27,6 +27,8 @@
 - Radius задается общим токеном `--bkt-action-radius`, а не локальными `rounded-*` на страницах.
 - Pill/full radius используется только для статусов, счетчиков и segmented controls.
 - Primary action — графитовый. Secondary action — белый с серой рамкой. Синий primary запрещен.
+- HeroUI `button--primary` переопределяется общим `bkt-ui`: он использует графитовые `--color-bkt-primary` и `--color-bkt-primary-hover`, а не HeroUI `--accent`.
+- Общий focus ring задается токеном HeroUI `--focus: #2F6FEB`; локальные `focus:*emerald*` и `ring-emerald-*` запрещены.
 
 ## Компоненты
 

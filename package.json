@@ -17,7 +17,8 @@
     "FRONTEND_SPECIFICATION.md"
   ],
   "scripts": {
-    "build": "tsc --emitDeclarationOnly && vite build && cp src/styles.css dist/styles.css"
+    "build": "tsc --emitDeclarationOnly && vite build && cp src/styles.css dist/styles.css",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
     "@heroui/react": "^3.2.2",

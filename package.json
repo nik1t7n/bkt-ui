@@ -17,7 +17,7 @@
     "FRONTEND_SPECIFICATION.md"
   ],
   "scripts": {
-    "build": "tsc --emitDeclarationOnly && vite build && cp src/styles.css dist/styles.css",
+    "build": "vite build && tsc --emitDeclarationOnly && cp src/styles.css dist/styles.css",
     "prepare": "npm run build"
   },
   "peerDependencies": {

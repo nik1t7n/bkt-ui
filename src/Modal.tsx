@@ -33,6 +33,9 @@ export function Modal({
           <HeroModal.Dialog
             aria-label={ariaLabel}
             className={`relative flex flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-2xl outline-none animate-in zoom-in-95 duration-200 ${className}`}
+            onPointerDown={(event) => event.stopPropagation()}
+            onPointerMove={(event) => event.stopPropagation()}
+            onPointerUp={(event) => event.stopPropagation()}
             style={{ margin: 'auto', maxHeight: size === 'full' ? '92vh' : '88vh', maxWidth: widths[size] || widths.lg, width: '100%' }}
           >
             {showClose && (

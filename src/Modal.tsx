@@ -28,7 +28,7 @@ export function Modal({
 
   return (
     <HeroModal.Root isOpen onOpenChange={(open) => { if (!open) onClose() }}>
-      <HeroModal.Backdrop className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs animate-in fade-in duration-200">
+      <HeroModal.Backdrop isDismissable className="fixed inset-0 z-[70] bg-slate-900/50 backdrop-blur-xs animate-in fade-in duration-200">
         <HeroModal.Container className="bkt-modal-container">
           <HeroModal.Dialog
             aria-label={ariaLabel}
@@ -37,6 +37,7 @@ export function Modal({
           >
             {showClose && (
               <HeroModal.CloseTrigger
+                autoFocus
                 className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-10 p-2 min-w-0 h-9 w-9 sm:h-8 sm:w-8 text-slate-400 hover:text-slate-700 hover:bg-slate-100/80 rounded-lg transition-colors cursor-pointer flex items-center justify-center border-none bg-transparent"
                 onPress={onClose}
                 aria-label="Close modal"

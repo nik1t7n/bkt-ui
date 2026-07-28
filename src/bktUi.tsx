@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { Alert, Button, Card, Chip, Disclosure, Drawer, Skeleton, Spinner } from '@heroui/react'
 import { PlusIcon, type PlusIconHandle } from '@heroicons-animated/react/plus'
-import { FileTrigger } from 'react-aria-components'
 
 type BktAddButtonProps = Omit<ComponentProps<typeof Button>, 'children'> & { children: ReactNode }
 
@@ -92,12 +91,33 @@ export function BktFileTrigger({
   size = 'sm',
   className = '',
 }: BktFileTriggerProps) {
+  const inputRef = useRef<HTMLInputElement>(null)
+
   return (
-    <FileTrigger acceptedFileTypes={acceptedFileTypes} allowsMultiple={allowsMultiple} onSelect={onSelect}>
-      <Button className={className} isDisabled={isDisabled} size={size} variant={variant}>
+    <>
+      <Button
+        className={className}
+        isDisabled={isDisabled}
+        onPress={() => inputRef.current?.click()}
+        size={size}
+        variant={variant}
+      >
         {children}
       </Button>
-    </FileTrigger>
+      <input
+        ref={inputRef}
+        accept={acceptedFileTypes?.join(',')}
+        className="sr-only"
+        disabled={isDisabled}
+        multiple={allowsMultiple}
+        tabIndex={-1}
+        type="file"
+        onChange={(event) => {
+          onSelect(event.currentTarget.files)
+          event.currentTarget.value = ''
+        }}
+      />
+    </>
   )
 }
 

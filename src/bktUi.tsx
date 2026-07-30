@@ -1,8 +1,30 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { Alert, Button, Card, Chip, Disclosure, Drawer, Skeleton, Spinner } from '@heroui/react'
 import { PlusIcon, type PlusIconHandle } from '@heroicons-animated/react/plus'
+import { X } from 'lucide-react'
 
 type BktAddButtonProps = Omit<ComponentProps<typeof Button>, 'children'> & { children: ReactNode }
+
+export function BktCloseButton({
+  ariaLabel = 'Close',
+  className = '',
+  onClose,
+}: {
+  ariaLabel?: string
+  className?: string
+  onClose: () => void
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={ariaLabel}
+      className={`inline-flex size-11 min-w-11 shrink-0 touch-manipulation items-center justify-center rounded-full border-0 bg-slate-100 p-0 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${className}`}
+      onClick={onClose}
+    >
+      <X aria-hidden="true" size={20} />
+    </button>
+  )
+}
 
 export function BktAddButton({ children, onBlur, onFocus, onMouseEnter, onMouseLeave, ...props }: BktAddButtonProps) {
   const iconRef = useRef<PlusIconHandle>(null)
@@ -182,6 +204,8 @@ export function BktDrawer({
   ariaLabel,
   children,
   className = '',
+  footer,
+  header,
   isOpen,
   onClose,
   showClose = true,
@@ -190,6 +214,8 @@ export function BktDrawer({
   ariaLabel: string
   children: ReactNode
   className?: string
+  footer?: ReactNode
+  header?: ReactNode
   isOpen: boolean
   onClose: () => void
   showClose?: boolean
@@ -225,15 +251,23 @@ export function BktDrawer({
 
   return (
     <Drawer isOpen={drawerOpen} onOpenChange={handleOpenChange}>
-      <Drawer.Backdrop isDismissable className="backdrop-blur-[2px]">
-        <Drawer.Content placement="right">
+      <Drawer.Backdrop isDismissable={false} className="backdrop-blur-[2px]">
+        <Drawer.Content className="w-[100dvw] max-w-none p-0 sm:w-auto" placement="right">
           <Drawer.Dialog
             aria-label={ariaLabel}
-            className={`h-full overflow-hidden p-0 ${className}`}
-            style={{ width: `min(100vw, ${widths[size] || widths.xl})`, maxWidth: '100vw' }}
+            className={`relative h-full max-h-[100dvh] overflow-hidden rounded-none bg-white p-0 sm:rounded-l-2xl ${className}`}
+            style={{ width: `min(100dvw, ${widths[size] || widths.xl})`, maxWidth: '100dvw' }}
           >
-            {showClose && <Drawer.CloseTrigger aria-label="Close drawer" />}
-            <Drawer.Body className="min-h-0 overflow-y-auto p-4 text-left sm:p-6">{children}</Drawer.Body>
+            {showClose && (
+              <BktCloseButton
+                ariaLabel="Close drawer"
+                className="absolute right-2 top-2 z-20 sm:right-3 sm:top-3"
+                onClose={() => handleOpenChange(false)}
+              />
+            )}
+            {header && <Drawer.Header className="shrink-0 border-b border-slate-200/80 p-4 pr-16 text-left sm:p-6 sm:pr-20">{header}</Drawer.Header>}
+            <Drawer.Body className="min-h-0 min-w-0 overflow-y-auto p-4 text-left sm:p-6">{children}</Drawer.Body>
+            {footer && <Drawer.Footer className="shrink-0 border-t border-slate-200/80 bg-white p-4 sm:p-6">{footer}</Drawer.Footer>}
           </Drawer.Dialog>
         </Drawer.Content>
       </Drawer.Backdrop>

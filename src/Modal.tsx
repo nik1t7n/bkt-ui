@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Modal as HeroModal } from '@heroui/react'
-import { X } from 'lucide-react'
+import { BktCloseButton } from './bktUi'
 
 export function Modal({
   ariaLabel,
@@ -34,19 +34,14 @@ export function Modal({
             aria-label={ariaLabel}
             className={`relative flex flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-2xl outline-none animate-in zoom-in-95 duration-200 ${className}`}
             onPointerDown={(event) => event.stopPropagation()}
-            onPointerMove={(event) => event.stopPropagation()}
-            onPointerUp={(event) => event.stopPropagation()}
             style={{ margin: 'auto', maxHeight: size === 'full' ? '92vh' : '88vh', maxWidth: widths[size] || widths.lg, width: '100%' }}
           >
             {showClose && (
-              <HeroModal.CloseTrigger
-                autoFocus
-                className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-10 p-2 min-w-0 h-9 w-9 sm:h-8 sm:w-8 text-slate-400 hover:text-slate-700 hover:bg-slate-100/80 rounded-lg transition-colors cursor-pointer flex items-center justify-center border-none bg-transparent"
-                onPress={onClose}
-                aria-label="Close modal"
-              >
-                <X size={18} />
-              </HeroModal.CloseTrigger>
+              <BktCloseButton
+                ariaLabel="Close modal"
+                className="absolute right-2 top-2 z-10 sm:right-3 sm:top-3"
+                onClose={onClose}
+              />
             )}
             <div className="bkt-modal-body flex-1 overflow-y-auto p-4 sm:p-6 text-left min-h-0">
               {children}

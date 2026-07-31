@@ -1,6 +1,13 @@
 {
-  "name": "@bkt/ui",
+  "name": "@bkt-bishkek/ui",
   "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bkt-bishkek/bkt-ui.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

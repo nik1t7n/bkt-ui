@@ -18,11 +18,11 @@
 
 Использовать этот порядок выбора:
 
-1. существующий компонент `@bkt/ui`;
+1. существующий компонент `@bkt-bishkek/ui`;
 2. нативный компонент HeroUI v3;
 3. семантический HTML и Tailwind CSS;
 4. уже установленная специализированная библиотека;
-5. минимальный новый primitive в `@bkt/ui`, только если предыдущие уровни не решают задачу.
+5. минимальный новый primitive в `@bkt-bishkek/ui`, только если предыдущие уровни не решают задачу.
 
 Базовый стек:
 
@@ -30,7 +30,7 @@
 - HeroUI v3 как основной набор доступных compound components;
 - React Aria как поведенческая и accessibility-основа HeroUI;
 - Tailwind CSS v4 для layout и токенизированной стилизации;
-- `@bkt/ui` для общей геометрии, палитры и повторяемого BKT-поведения;
+- `@bkt-bishkek/ui` для общей геометрии, палитры и повторяемого BKT-поведения;
 - Framer Motion только для измеряемых layout-переходов и сложного пространственного движения;
 - `@heroicons-animated/react` для согласованных анимированных action-иконок;
 - Lucide для обычных статичных иконок.
@@ -39,8 +39,8 @@
 
 ## 3. Где живут правила
 
-- Палитра, radius, focus, общие состояния и глобальная геометрия живут в `@bkt/ui/styles.css`.
-- Повторяемое поведение живёт в компонентах `@bkt/ui`.
+- Палитра, radius, focus, общие состояния и глобальная геометрия живут в `@bkt-bishkek/ui/styles.css`.
+- Повторяемое поведение живёт в компонентах `@bkt-bishkek/ui`.
 - Страница хранит только свою бизнес-композицию и данные.
 - Уникальный CSS-класс для одного элемента запрещён без обязательной причины.
 - Исправление повторяющейся проблемы делается в общем primitive, а не на каждой странице отдельно.
@@ -312,7 +312,7 @@
 Перед изменением:
 
 1. определить роль пользователя, задачу и критический путь;
-2. прочитать этот handbook и существующие `@bkt/ui` primitives;
+2. прочитать этот handbook и существующие `@bkt-bishkek/ui` primitives;
 3. найти аналогичный уже согласованный экран;
 4. проверить реальные состояния: loading, empty, partial, success, error, disabled, overflow, mobile, keyboard;
 5. выбрать первый достаточный уровень из стека компонентов.
@@ -339,7 +339,7 @@
 ## 22. Короткий review checklist
 
 - [ ] Экран сразу показывает рабочую задачу, а не технический слой.
-- [ ] Использованы HeroUI и существующий `@bkt/ui`, локальных дублей нет.
+- [ ] Использованы HeroUI и существующий `@bkt-bishkek/ui`, локальных дублей нет.
 - [ ] Primary action графитовый и соответствует самой частой безопасной операции.
 - [ ] Radius, высота, spacing и alignment одинаковы у родственных элементов.
 - [ ] Нет nested card, лишней оболочки или повторяющегося текста.
@@ -355,7 +355,7 @@
 ## Источники
 
 - Реальные UX-циклы BKT HR Platform, 24–29 июля 2026 года.
-- Git-история `bkt-hr-platform`: HeroUI migration, `@bkt/ui` consolidation, drawer/modal fixes, registry pagination, skeleton loading, URL navigation и role-aware shell.
+- Git-история `bkt-hr-platform`: HeroUI migration, `@bkt-bishkek/ui` consolidation, drawer/modal fixes, registry pagination, skeleton loading, URL navigation и role-aware shell.
 - HeroUI v3 React documentation: compound components, Tabs, Table, overlays and accessibility.
 - React Aria component semantics через HeroUI.
 - Lagom, Emil Design Engineering и Make Interfaces Feel Better использовались как review frameworks; конкретные правила включены только там, где они подтвердились в продукте.
